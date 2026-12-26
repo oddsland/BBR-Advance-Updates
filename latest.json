@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "build_number": 1,
-  "version": "0.0.1",
-  "package_filename": "BBR-Advance-Private-Alpha-001.zip",
-  "sha256": "ff5f17c01877f1b82afc61aa46bf5f22f351a2a41e257ae6f557e171f902f6c6",
+  "build_number": 2,
+  "version": "0.0.2",
+  "package_filename": "BBR-Advance-Private-Alpha-002.zip",
+  "sha256": "4e6417b956facbdafdb66e7a6bdfb6f86d11fceb5bace83b78969253072c1238",
   "download_url": "https://oddsland.cc/games/bbr-advance"
 }
