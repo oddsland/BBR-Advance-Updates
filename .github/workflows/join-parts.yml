@@ -1,0 +1,34 @@
+name: Join release parts
+run-name: Join ${{ inputs.file }}
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: Draft release holding the parts, required: true }
+      release: { description: Release that receives the file, required: true }
+      file: { description: Final file name, required: true }
+      count: { description: Number of parts, required: true }
+      sha256: { description: Expected SHA-256, required: true }
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PARTS: ${{ inputs.parts }}
+      RELEASE: ${{ inputs.release }}
+      FILE: ${{ inputs.file }}
+      COUNT: ${{ inputs.count }}
+      SHA256: ${{ inputs.sha256 }}
+    steps:
+      - name: Download, join, check and attach
+        run: |
+          set -euo pipefail
+          mkdir parts
+          gh release download "$PARTS" --dir parts --pattern "$FILE.part*"
+          test "$(ls parts | wc -l)" -eq "$COUNT"
+          for p in parts/*; do cat "$p" >> "$FILE"; rm "$p"; done
+          echo "$SHA256  $FILE" | sha256sum --check --strict
+          gh release upload "$RELEASE" "$FILE" --clobber
